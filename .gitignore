@@ -1,0 +1,13 @@
+# 依赖与构建产物
+node_modules/
+package-lock.json
+
+# 原始词典(64MB,仅构建时用;精简产物 src/data/*.json 才需要发布)
+/data/
+
+# 本地测试与验证产物
+test/
+scripts/shot.mjs
+
+# 系统文件
+.DS_Store

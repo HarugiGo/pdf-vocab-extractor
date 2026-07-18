@@ -1,0 +1,13 @@
+{
+  "name": "PDF 生词提取器",
+  "short_name": "生词提取",
+  "description": "读 PDF 文献,按英语水平自动提取生词,离线可用",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>PDF 生词提取器</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>PDF 生词提取器</h1>
+    <p class="subtitle">读文献 · 自动挑生词 · 离线 · 数据不出本机</p>
+  </header>
+
+  <main class="container">
+    <!-- 英语水平选择 -->
+    <section class="level-bar">
+      <label for="levelSelect" class="level-label">我的英语水平</label>
+      <select id="levelSelect" class="level-select">
+        <option value="cet4">四级</option>
+        <option value="cet6" selected>六级</option>
+        <option value="kaoyan">考研</option>
+        <option value="ielts">雅思</option>
+        <option value="toefl">托福</option>
+        <option value="gre">GRE</option>
+      </select>
+      <span class="level-hint">水平越高,滤掉的常见词越多</span>
+    </section>
+
+    <!-- 拖拽/选择区 -->
+    <section id="dropzone" class="dropzone">
+      <input type="file" id="fileInput" accept="application/pdf" hidden />
+      <div class="dropzone-inner">
+        <div class="dropzone-icon">PDF</div>
+        <p class="dropzone-title">把 PDF 拖到这里,或点击选择</p>
+        <p class="dropzone-hint">文件只在你的浏览器里处理,不会上传</p>
+      </div>
+    </section>
+
+    <!-- 进度 -->
+    <section id="status" class="status" hidden></section>
+
+    <!-- 结果 -->
+    <section id="results" class="results" hidden>
+      <div class="results-bar">
+        <span id="resultsCount" class="results-count"></span>
+        <div class="export-btns">
+          <button id="exportCsv" class="btn">导出 CSV</button>
+          <button id="exportAnki" class="btn btn-primary">导出 Anki</button>
+        </div>
+      </div>
+      <ol id="wordList" class="word-list"></ol>
+    </section>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
